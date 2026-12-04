@@ -5,8 +5,8 @@
   "category": "수강 정보",
   "date": "2026-12-04",
   "updated": "2026-12-04",
-  "image": "/assets/images/coupon-expiration-check.png",
-  "image_alt": "할인쿠폰과 달력의 유효기간을 확인하는 정보 일러스트",
+  "image": "/assets/images/coupon-expiration-check.webp",
+  "image_alt": "할인쿠폰 유효기간과 만료일 확인을 설명하는 썸네일 이미지",
   "sections": [
     {
       "heading": "발급일과 수강 시작일은 서로 다른 기준입니다",
