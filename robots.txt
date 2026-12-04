@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://license-coupon-guide.github.io/sitemap.xml

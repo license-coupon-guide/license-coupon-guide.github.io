@@ -1,0 +1,20 @@
+{
+  "name": "엔지니어랩 시크릿코드",
+  "short_name": "엔지니어랩 시크릿코드",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14263d",
+  "icons": [
+    {
+      "src": "/assets/images/engineerlab-secret-code-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/images/engineerlab-secret-code-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

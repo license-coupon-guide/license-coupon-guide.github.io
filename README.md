@@ -1,68 +1,37 @@
-# 엔지니어랩 시크릿코드 — GitHub Pages 업로드 안내
+# 엔지니어랩 시크릿코드 | 리뉴얼 1차
 
-## 사이트 정보
-- 네이버에 표시되도록 요청한 사이트명: **엔지니어랩 시크릿코드** (검색엔진 자동 선택이므로 보장되지 않음)
-- 홈페이지: https://license-coupon-guide.github.io/
-- Organization: `license-coupon-guide`
-- Repository: `license-coupon-guide.github.io`
-- Visibility: `Public`
-- Branch: `main`
-- Folder: `/ (root)`
+기존 주소: https://license-coupon-guide.github.io/
 
-## 첫 배포 순서 (초보자용)
-1. GitHub에 로그인한 뒤 `license-coupon-guide` Organization의 사용 가능 여부를 확인하고, 없다면 새로 생성합니다. Organization이 이미 존재하지만 소유하지 않았다면 동일 주소를 사용할 수 없으므로 다른 주소를 선택해야 합니다.
-2. Organization 내부에서 새 Repository를 만들고 이름을 **`license-coupon-guide.github.io`** 로 입력합니다. 반드시 **Public** 으로 생성합니다.
-3. 다운로드한 ZIP을 **내 컴퓨터에서 먼저 압축 해제**합니다.
-4. Repository의 **Add file → Upload files** 를 클릭합니다. 압축 해제한 폴더 자체나 ZIP 파일을 올리지 말고, `index.html`, `assets/`, `robots.txt`, `sitemap.xml`, `favicon.png`, `apple-touch-icon.png`, `.nojekyll`, `README.md` 등 압축 해제한 **내부 파일과 폴더를 저장소 최상위(root)**에 업로드합니다. `index.html`이 저장소 맨 위에 보여야 합니다. (일부 운영체제에서 `.nojekyll`이 숨김 처리될 수 있습니다.)
-5. 업로드 화면 하단 **Commit changes** 를 눌러 `main` 브랜치에 반영합니다.
-6. **Settings → Pages → Build and deployment → Source: Deploy from a branch** 를 선택하고, **Branch: main, Folder: / (root)** 로 선택한 다음 **Save**합니다.
-7. 배포 상태가 완료로 표시되면 https://license-coupon-guide.github.io/ 에 접속해 페이지가 나오는지 확인합니다. 처음에는 배포가 지연될 수 있습니다.
-8. 페이지 첫 문단 다음의 **긴 랜딩 이미지를 클릭**하면 새 탭에서 아래 엔지니어랩 e7288 파트너 프로모션 페이지가 열리는지 확인합니다. 이미지 어느 부분에서 클릭해도 동일해야 합니다.
+## 최초 배포 (기존 GitHub Pages의 main / root 방식 유지)
+1. 현재 저장소에서 Code > Download ZIP으로 백업합니다.
+2. 이 ZIP을 압축 해제합니다. 내부의 `index.html`, `assets`, `blog`, `courses`, `content` 등 파일과 폴더가 저장소 루트에 위치하도록 업로드합니다. ZIP 자체나 ZIP을 담은 상위 폴더를 업로드하지 않습니다.
+3. 기존 이름이 같은 파일은 교체합니다. 기존 이미지 등 나머지 파일은 삭제할 필요 없습니다. 네이버·구글 소유확인 값은 원본에서 그대로 유지했습니다.
+4. GitHub 저장소의 Settings > Pages에서 현재 배포 설정을 확인하고, 기존 main / (root) 방식이면 그대로 둡니다. 커밋 후 Pages 빌드 완료를 확인합니다. 기존 설정이 다르면 해당 배포 위치에 파일을 넣어야 합니다.
+5. 메인과 /blog/, /sitemap.xml, /rss.xml 접속을 확인합니다. 생성된 XML을 네이버 서치어드바이저 > 웹마스터 도구 > 요청 메뉴에서 제출합니다. 사이트맵 입력칸에 `sitemap.xml`, RSS 입력칸에 `https://license-coupon-guide.github.io/rss.xml`을 입력합니다. 이미 같은 사이트맵을 제출했다면 중복 제출할 필요는 없습니다.
 
-## 필수 링크
-- 랜딩 이미지 전체 클릭(엔지니어랩 e7288 파트너 프로모션): https://www.engineerlab.co.kr/ee/promotion/2025/partner/index.php?partnerID=e7288
-- 본문 별도 타겟 링크: https://engineerlab-guide.netlify.app/secret-code/
-- 기존회원 프로모션(상태/조건 변동 가능): https://www.engineerlab.co.kr/ee/promotion/2025/partner/index.php?partnerID=e7288
+## 게시판 운영 (운영자 전용, 일반 이용자는 읽기만 가능)
+- `content/posts/` 폴더의 JSON 파일 1개가 게시글 1편의 원본입니다. 기존 파일을 복사하여 영문 소문자·숫자·하이픈으로 고유 slug를 지정합니다.
+- 제목(title), 요약(description), 분류(category), 발행일(date), 실제 수정일(updated), 개별 이미지 경로(image), 이미지 설명(image_alt), 본문 섹션(sections), 출처(sources)를 작성합니다. 게시 전 초안에는 `"draft": true`를 추가할 수 있으나 공개 저장소에 올린 초안은 파일 자체를 볼 수 있으므로 비공개 정보는 업로드하지 않습니다.
+- 이미지는 `assets/images/`에 게시글별 정사각형 1200×1200 이미지를 저장합니다. 현재 이미지들은 자체 제작한 간단한 벡터형 일러스트입니다.
+- Windows에서 Python 3이 설치되어 있다면 `게시판_갱신.bat`를 실행하거나 VS Code 터미널에서 `python build.py`를 실행합니다. 외부 라이브러리나 유료 API가 필요하지 않습니다.
+- 생성된 HTML, 게시판 목록, 메인페이지의 최신 글, sitemap.xml, rss.xml과 원본 JSON·이미지를 함께 커밋합니다. 전체 폴더를 덮어쓰면 됩니다. 기존 RSS에는 최신 변경 글 50편까지 본문 전문이 포함됩니다.
+- 날짜는 실제 작성·변경 날짜를 입력하세요. 초기 글의 작성일은 2026-12-04이며 배포일이 달라지면 원본의 date/updated를 실제 공개 일정에 맞게 조정할 수 있습니다. 사이트 공통 페이지의 수정일은 `content/site.json`에서 관리합니다. 실제 변경한 경우에만 갱신합니다.
+- 글을 삭제하거나 초안으로 되돌릴 때는 기존 생성된 `/blog/slug/index.html`도 저장소에서 삭제하고 해당 글을 참조하는 링크를 정리해야 합니다. 원본만 삭제하면 이미 배포된 파일이 남을 수 있습니다. 기존 URL 변경은 가급적 피합니다.
+- 운영자 공개 연락처가 확정되면 `content/site.json`의 `contact_email`에 입력한 뒤 다시 생성합니다. 현재는 공식 고객센터 안내만 제공하고, 사이트 자체 연락처는 공개 준비 전이라고 표시합니다.
+- 새 글을 발행한 후 사이트맵과 RSS를 다시 제출할 필요는 일반적으로 없습니다. 같은 주소의 XML을 갱신하면 검색로봇이 다시 방문할 수 있습니다. 수집 및 검색 순위는 보장되지 않습니다.
 
-## 파일 구조
-```text
-index.html
-assets/
-  css/style.css
-  images/landing.webp       # 원본 936 × 8416 (크롭/리사이즈 없음)
-  images/thumbnail.webp     # 별도 제작한 OG 썸네일 1200 × 1200
-favicon.png
-apple-touch-icon.png
-robots.txt
-sitemap.xml
-.nojekyll
-README.md
-```
+## 자동 배포 옵션 (선택 사항)
+- 기본 ZIP은 바로 업로드 가능한 정적 HTML을 포함하므로 GitHub Actions 설정을 변경하지 않아도 됩니다.
+- 원본 JSON만 올려 자동 생성/배포하려면 `automation/pages.yml.txt`의 내용을 저장소 `.github/workflows/pages.yml`로 저장하고, Settings > Pages > Source를 GitHub Actions로 변경합니다. 최초 실행 후 배포가 성공했는지 확인합니다. 이 설정 변경은 필수가 아닙니다.
+- 자동 방식에서는 생성된 정적 결과를 별도 커밋하지 않고 배포 아티팩트로 직접 전달합니다. 워크플로우 권한과 계정 설정에 따라 별도 승인이 필요할 수 있습니다. 실제 GitHub Actions 실행은 아직 검증되지 않았습니다.
 
-## 수정 / 재업로드
-- 문구 수정은 `index.html`을 수정하고 저장소 최상위 같은 경로에 다시 업로드하여 커밋하면 됩니다.
-- 디자인 수정은 `assets/css/style.css` 파일을 교체하면 됩니다.
-- 이미지 교체는 `assets/images/`의 같은 파일을 업로드한 후 필요 시 `index.html`의 `width`, `height`를 실제 원본 크기에 맞춰 갱신하세요.
-- 변경된 화면이 보이지 않으면 브라우저를 새로고침하고 배포 상태를 확인하세요.
+## 주요 경로
+- `/` 시크릿코드 및 쿠폰 발급
+- `/coupon/how-to-use/` 쿠폰 적용 문제 해결
+- `/courses/` 전기·소방 강좌 안내
+- `/courses/electrician/` 전기기사 강좌
+- `/blog/` 게시판 및 2개 초기 게시글
+- `/about/`, `/editorial-policy/`, `/corrections/`, `/affiliate-disclosure/`, `/privacy/`, `/terms/`, `/contact/` 운영 정보
+- `/sitemap.xml`, `/rss.xml`, `/robots.txt`
 
-## SEO 확인
-- 공개 접속: https://license-coupon-guide.github.io/
-- robots: https://license-coupon-guide.github.io/robots.txt
-- 사이트맵: https://license-coupon-guide.github.io/sitemap.xml
-- OG 이미지: https://license-coupon-guide.github.io/assets/images/thumbnail.webp
-- 검색 색인은 실제 배포 이후 네이버 서치어드바이저와 Google Search Console에서 소유 확인 후 제출할 수 있으며 노출 순위를 보장하지 않습니다.
-- 네이버·구글 소유 확인 메타 태그는 별도 제공되지 않아 포함하지 않았습니다. 값을 발급받으면 `index.html`의 `<head>` 영역에 삽입하세요.
-
-## 확인할 점
-- 본 페이지는 **엔지니어랩 공식 홈페이지가 아닌 독립 정보 사이트**입니다.
-- 쿠폰 유효기간, 구성 금액, 적용 가능 상품은 추후 변경될 수 있어 실제 발급 쿠폰과 공식 안내를 우선합니다.
-- 이 ZIP을 만든 것만으로 Repository가 생성되거나 GitHub Pages 배포가 자동 완료되는 것은 아닙니다.
-
-## 네이버 통합검색 브랜드 영역 점검
-- 홈페이지의 HTML `<title>`은 `엔지니어랩 시크릿코드 | ...` 형식입니다.
-- `<meta property="og:site_name">`과 `WebSite.name` JSON-LD 및 화면 헤더·푸터의 명칭을 **엔지니어랩 시크릿코드**로 통일했습니다.
-- 파비콘은 기존 `/favicon.png` 주소를 유지하면서 `e7`을 나타내는 독립 디자인으로 교체했습니다. 엔지니어랩 공식 로고는 아닙니다.
-- 기존 `index.html`과 CSS, favicon 파일을 함께 교체해야 네이버가 일관된 신호를 수집할 수 있습니다.
-- 배포 후 `view-source:https://license-coupon-guide.github.io/`에서 변경된 내용을 확인하고, 네이버 서치어드바이저에서 수집 요청 및 색인 상태를 살펴보세요.
-- 네이버의 검색 결과 브랜드명은 **자동 분석으로 결정**됩니다. 위 태그를 적용해도 사이트명이 반드시 노출되는 것은 아니며, 재수집·재처리에 시간이 걸릴 수 있습니다.
-- 이 페이지는 엔지니어랩 **공식 홈페이지가 아닌 독립 정보 사이트**입니다.
+정식 브랜드 공식 사이트가 아닌 독립 제휴 정보 사이트로 표시하고, 제휴 링크에는 rel=sponsored를 적용합니다. 실제 상품별 혜택은 공식 페이지에서 확인합니다. 초기 단계에서는 내용이 없는 키워드별 페이지를 양산하지 않습니다.
