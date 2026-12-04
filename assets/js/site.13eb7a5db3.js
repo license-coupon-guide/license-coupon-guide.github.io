@@ -16,3 +16,14 @@ if(filters){
 }
 
 })();
+
+// Progressive enhancement: all profiles stay visible when JS is unavailable.
+for (const widget of document.querySelectorAll('[data-faculty]')) {
+ const tablist=widget.querySelector('[role="tablist"]');
+ const tabs=[...tablist.querySelectorAll('[role="tab"]')];
+ const panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')));
+ if(!panels.every(Boolean)) continue;
+ const activate=(idx,focus=false)=>{tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===idx));tab.tabIndex=i===idx?0:-1;panels[i].hidden=i!==idx;panels[i].setAttribute('role','tabpanel');});if(focus)tabs[idx].focus();};
+ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>activate(i));tab.addEventListener('keydown',event=>{let next=i;switch(event.key){case 'ArrowRight':next=(i+1)%tabs.length;break;case 'ArrowLeft':next=(i+tabs.length-1)%tabs.length;break;case 'Home':next=0;break;case 'End':next=tabs.length-1;break;default:return;}event.preventDefault();activate(next,true);});});
+ activate(0);tablist.hidden=false;
+}
