@@ -103,6 +103,10 @@ _salary_path=ROOT/'content/salary-package.json'
 if _salary_path.is_file():
     _salary=json.loads(_salary_path.read_text(encoding='utf-8'))
     PAGES['/courses/salary-package/'].update(title=_salary['title'],description=_salary['description'],body=_salary['body'],updated=_salary['updated'],image=_salary['image'],image_alt=_salary['image_alt'])
+# Independently maintained Cho electrician course detail.
+_cho=json.loads((ROOT/'content/cho-electrician.json').read_text(encoding='utf-8'))
+assert (ROOT/_cho['image'].lstrip('/')).is_file()
+PAGES['/courses/cho-electrician/'].update(**{k:_cho[k] for k in ('title','description','body','updated','image','image_alt','category','course_items')})
 # Independently maintained electric-engineer comparison hub.
 _electrician=json.loads((ROOT/'content/electrician-comparison.json').read_text(encoding='utf-8'))
 assert (ROOT/_electrician['image'].lstrip('/')).is_file()
@@ -155,6 +159,8 @@ def render(x):
     if path!='/':crumbs.append((title,path))
     if len(crumbs)>1:graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':t,'item':BASE+u} for i,(t,u) in enumerate(crumbs,1)]})
     if kind=='article':graph.append({'@type':'BlogPosting','@id':url+'#article','headline':title,'description':desc,'datePublished':x['date'],'dateModified':x['updated'],'image':BASE+x['image'],'author':{'@id':BASE+'/#publisher'},'publisher':{'@id':BASE+'/#publisher'},'mainEntityOfPage':{'@id':url+'#webpage'},'inLanguage':'ko-KR','articleSection':x['category']})
+    if x.get('course_items'):
+        graph.append({'@type':'ItemList','@id':url+'#courses','name':title,'itemListElement':[{'@type':'ListItem','position':i,'item':{'@type':'Course','name':item['name'],'url':item['url'],'description':item['description'],'provider':{'@type':'Organization','name':'엔지니어랩','url':'https://www.engineerlab.co.kr/'},'hasCourseInstance':{'@type':'CourseInstance','courseMode':'Online','instructor':{'@type':'Person','name':'조경필'}}}} for i,item in enumerate(x['course_items'],1)]})
     data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c')
     meta=lambda n,v:f'<meta name="{n}" content="{e(v,quote=True)}">'
     prop=lambda n,v:f'<meta property="{n}" content="{e(v,quote=True)}">'
