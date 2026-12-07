@@ -11,6 +11,11 @@ for node in ET.parse(root/'sitemap.xml').findall('.//{*}loc'):
     dest=out/path
     dest.parent.mkdir(parents=True,exist_ok=True)
     shutil.copy2(root/path,dest)
+# Keep retired URLs out of sitemap, but include their redirects in deployments.
+redirect = 'blog/coupon-expiration-check/index.html'
+dest = out/redirect
+dest.parent.mkdir(parents=True, exist_ok=True)
+shutil.copy2(root/redirect, dest)
 for name in ('.nojekyll','404.html','sitemap.xml','rss.xml','robots.txt','site.webmanifest','apple-touch-icon.png','favicon.png','engineerlab-secret-code-favicon.ico'):
     shutil.copy2(root/name,out/name)
 shutil.copytree(root/'assets',out/'assets')

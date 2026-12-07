@@ -35,5 +35,7 @@
       "label": "엔지니어랩 공식 제휴 혜택 및 유의사항",
       "url": "https://www.engineerlab.co.kr/events/partner?partnerID=e7288"
     }
-  ]
+  ],
+  "draft": true,
+  "merged_into": "/coupon/how-to-use/"
 }
