@@ -46,7 +46,7 @@ def readposts():
     return sorted(posts,key=lambda x:(x['date'],x['slug']),reverse=True)
 POSTS=readposts()
 def postslist(posts):
-    return '<div class="post-grid">'+''.join(f'<article class="post-card" data-category="{e(x["category"])}"><a class="post-cover" href="/blog/{e(x["slug"])}/"><img src="{e(x["image"])}" alt="{e(x["image_alt"])}" width="1200" height="1200" loading="lazy" decoding="async"></a><div class="post-copy"><div class="tag">{e(x["category"])} <span>·</span> <time datetime="{x["date"]}">{x["date"].replace("-",".")}</time></div><h2><a href="/blog/{e(x["slug"])}/">{e(x["title"])}</a></h2><p>{e(x["description"])}</p><a class="text-link" href="/blog/{e(x["slug"])}/">자세히 보기 <span aria-hidden="true">↗</span></a></div></article>' for x in posts)+'</div>'
+    return '<div class="post-grid">'+''.join(f'<article class="post-card" data-category="{e(x["category"])}"><a class="post-cover" href="/blog/{e(x["slug"])}/"><img src="{e(x["image"])}" alt="{e(x["image_alt"])}" width="1200" height="1200" loading="lazy" decoding="async"></a><div class="post-copy"><div class="tag">{e(x["category"])} <span>·</span> <time datetime="{x["date"]}">{x["date"].replace("-",".")}</time></div><h2><a href="/blog/{e(x["slug"])}/">{e(x["title"])}</a></h2><p>{e(x.get("excerpt",x["description"]))}</p><a class="text-link" href="/blog/{e(x["slug"])}/">자세히 보기 <span aria-hidden="true">↗</span></a></div></article>' for x in posts)+'</div>'
 def group_url(g): return '/courses/'+g['slug']+'/'
 def faculty_url(f): return '/professors/'+f['slug']+'/'
 def course_cards(groups):
@@ -103,9 +103,10 @@ _salary_path=ROOT/'content/salary-package.json'
 if _salary_path.is_file():
     _salary=json.loads(_salary_path.read_text(encoding='utf-8'))
     PAGES['/courses/salary-package/'].update(title=_salary['title'],description=_salary['description'],body=_salary['body'],updated=_salary['updated'],image=_salary['image'],image_alt=_salary['image_alt'])
-body='<p class="intro">엔지니어랩 전기기사 강좌는 자신의 필기·실기 준비 단계와 수강기간을 기준으로 비교하는 것이 좋습니다. 2027 전기기사 1+1년 패스와 필기 과정 중 필요한 학습 범위를 비교할 수 있습니다.</p>'+section('패스와 단과 강좌를 비교하기','패스 상품은 실제 포함된 강좌 범위와 연장 조건을 확인해야 합니다. 실기만 준비하는 사람은 실기 단과 또는 전용 과정이 필요한지 비교하고, 처음 시작하는 사람은 필기와 실기 사이 학습 연계가 가능한지 살펴보세요.')+section('강사와 학습 지원 확인','전기기사 과정은 조경필·김상훈 교수의 강좌 중 학습 목표에 맞게 선택할 수 있습니다. 강사 선택 시 맛보기 강의의 설명 방식과 학습 수준, 기출문제 해설 방식, 질문 지원 범위를 직접 확인하는 것이 좋습니다.')+section('최종 수강료 확인','강의 가격과 프로모션은 변경될 수 있습니다. 먼저 제휴 페이지에서 발급 가능 여부를 확인하고, 상품 상세 페이지에서 실제 적용 가능 쿠폰과 수강기간을 확인하세요.')+'<p>'+claim_jump()+'</p>'+cards(('/blog/electric-course-selection/','필기·실기 구성 비교','수강기간과 교재 확인'),('/coupon/how-to-use/','쿠폰 사용 조건','결제 적용 여부 확인'))+sources([{'url':SOURCE,'label':'엔지니어랩 공식 제휴 안내 (2026-12-04 확인)'},{'url':'https://www.q-net.or.kr/','label':'큐넷 국가기술자격 정보'}])
-body+=cards(('/professors/cho-kyung-pil/','조경필 교수','전기기사·전기산업기사'),('/professors/kim-sang-hoon/','김상훈 교수','전기 자격증·공기업'),('/courses/cho-electrician/','2027 조경필 전기기사 패스','종합·필기 대상 상품'),('/courses/kim-electrician/','2027 김상훈 전기기사 패스','종합·필기 대상 상품'))
-register('/courses/electrician/','엔지니어랩 전기기사 인강과 패스 선택 안내','엔지니어랩 전기기사 강좌를 선택할 때 필기·실기 포함 범위, 강사별 설명 방식, 수강기간과 연장 조건, 쿠폰 적용 여부를 비교하는 기준을 정리합니다.',body,updated=DATE)
+# Independently maintained electric-engineer comparison hub.
+_electrician=json.loads((ROOT/'content/electrician-comparison.json').read_text(encoding='utf-8'))
+assert (ROOT/_electrician['image'].lstrip('/')).is_file()
+register('/courses/electrician/',_electrician['title'],_electrician['description'],_electrician['body'],updated=_electrician['updated'],image=_electrician['image'],image_alt=_electrician['image_alt'],category=_electrician['category'])
 # Blog listing and independently crawlable article HTML.
 register('/blog/','자격증 정보 게시판','전기·소방 자격증, 수강신청, 교육비 절약과 취업 준비에 관한 독립적인 정보 글을 최신 발행 순서로 확인할 수 있습니다.','<p class="intro">전기·소방 자격증 시험 준비, 강좌 선택과 교육비 절약에 관한 최신 정보를 확인하세요.</p>'+postslist(POSTS),kind='collection',updated=max([DATE]+[x['updated'] for x in POSTS]))
 def post_section(y):
@@ -126,7 +127,7 @@ def post_section(y):
         return '<section class="faq-section"><h2>'+e(y['heading'])+'</h2><div class="faq-list">'+''.join(questions)+'</div></section>'
     return '<section><h2>'+e(y['heading'])+'</h2>'+''.join('<p>'+t+'</p>' for t in paras)+'</section>'
 for x in POSTS:
-    article='<p class="intro">'+e(x['description'])+'</p>'+''.join(post_section(y) for y in x['sections'])+sources(x['sources'])
+    article='<p class="intro">'+e(x.get('intro',x['description']))+'</p>'+''.join(post_section(y) for y in x['sections'])+sources(x['sources'])
     body='<figure class="article-figure"><img class="article-image" src="'+e(x['image'])+'" alt="'+e(x['image_alt'])+'" width="1200" height="1200" decoding="async"><figcaption>게시글 내용 이해를 돕기 위한 이미지</figcaption></figure>'+article+cards(('/','시크릿코드 안내','신규·기존 회원 할인쿠폰 발급'),('/blog/','전체 게시글','다른 자격증 정보 확인'))
     register('/blog/'+x['slug']+'/',x['title'],x['description'],body,kind='article',date=x['date'],updated=x['updated'],category=x['category'],image=x['image'],image_alt=x['image_alt'],rss_body=article)
 # Real, modest operational disclosures; no fabricated contact or credentials.
@@ -159,6 +160,9 @@ def render(x):
     prop=lambda n,v:f'<meta property="{n}" content="{e(v,quote=True)}">'
     head=''.join([meta('description',desc),meta('robots','index,follow,max-image-preview:large'),meta('application-name',NAME),meta('apple-mobile-web-app-title',NAME),meta('theme-color','#14263d'),prop('og:site_name',NAME),prop('og:title',full),prop('og:description',desc),prop('og:url',url),prop('og:type','article' if kind=='article' else 'website'),prop('og:locale','ko_KR'),meta('twitter:card','summary_large_image' if x.get('image') else 'summary'),meta('twitter:title',full),meta('twitter:description',desc)])
     if x.get('image'):head+=prop('og:image',BASE+x['image'])+prop('og:image:type','image/webp' if x['image'].endswith('.webp') else 'image/png')+prop('og:image:width','1200')+prop('og:image:height','1200')+prop('og:image:alt',x['image_alt'])+meta('twitter:image',BASE+x['image'])
+    if path=='/courses/salary-package/':
+        tw=meta('twitter:card','summary_large_image')+meta('twitter:title',full)+meta('twitter:description',desc)
+        head=head.replace(tw,'').replace(meta('twitter:image',BASE+x['image']),tw+meta('twitter:image',BASE+x['image'])+meta('twitter:image:alt',x['image_alt']))
     if kind=='article':head+=prop('article:published_time',x['date'])+prop('article:modified_time',x['updated'])
     if path=='/':head+=meta('naver-site-verification',S['naver_verification'])+meta('google-site-verification',S['google_verification'])
     nav=''.join(f'<a href="{u}"'+(' aria-current="page"' if path==u else '')+f'>{e(t)}</a>' for u,t in NAV)
