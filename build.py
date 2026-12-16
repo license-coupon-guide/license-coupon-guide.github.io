@@ -19,6 +19,23 @@ HOME_TITLE=NAME+' - 필기·실기 6만원 할인 혜택'
 DISCLOSURE='제휴 광고 · 가입·구매 시 운영자가 경제적 대가를 받을 수 있습니다.'
 CATALOG=json.loads((ROOT/'content/catalog.json').read_text(encoding='utf-8'))
 GROUPS=CATALOG['groups']; FACULTY=CATALOG['faculty']
+COURSE_IMAGES={
+    'cho-industrial':('/assets/images/thumb-course-cho-industrial.webp','조경필 전기산업기사 패스를 소개하는 썸네일 이미지'),
+    'fire-double':('/assets/images/thumb-course-fire-double.webp','소방설비기사 전기와 기계 1+1년 패스를 소개하는 썸네일 이미지'),
+    'kim-all-pass':('/assets/images/thumb-course-kim-all-pass.webp','김상훈 전기 4종과 공기업 올패스를 소개하는 썸네일 이미지'),
+    'kim-construction':('/assets/images/thumb-course-kim-construction.webp','김상훈 전기공사 산업기사 패스를 소개하는 썸네일 이미지'),
+    'kim-electrician':('/assets/images/thumb-course-kim-electrician.webp','김상훈 전기기사 패스를 소개하는 썸네일 이미지'),
+    'kim-industrial':('/assets/images/thumb-course-kim-industrial.webp','김상훈 전기산업기사 패스를 소개하는 썸네일 이미지'),
+    'lee-fire-mechanical':('/assets/images/thumb-course-lee-fire-mechanical.webp','이종오 소방설비기사 기계 패스를 소개하는 썸네일 이미지'),
+    'public-electric':('/assets/images/thumb-course-public-electric.webp','공기업 전기직 프리패스를 소개하는 썸네일 이미지'),
+    'sim-fire-electric':('/assets/images/thumb-course-sim-fire-electric.webp','심승아 소방설비기사 전기 패스를 소개하는 썸네일 이미지'),
+}
+FACULTY_IMAGES={
+    'cho-kyung-pil':('/assets/images/thumb-prof-cho-kyung-pil.webp','조경필 교수 소개 썸네일 이미지'),
+    'kim-sang-hoon':('/assets/images/thumb-prof-kim-sang-hoon.webp','김상훈 교수 소개 썸네일 이미지'),
+    'lee-jong-o':('/assets/images/thumb-prof-lee-jong-o.webp','이종오 교수 소개 썸네일 이미지'),
+    'sim-seung-a':('/assets/images/thumb-prof-sim-seung-a.webp','심승아 교수 소개 썸네일 이미지'),
+}
 def link(url,label,external=False):
     if url==PARTNER: url=COUPON;label='엔지니어랩 할인쿠폰 발급 방법';external=False
     if external and 'engineerlab.co.kr' in url: return e(label)
@@ -117,16 +134,19 @@ register('/',NAME,MAIN_DESC,home,kind='home',image='/assets/images/electrician-b
 body=f"""<div class="coupon-start">{coupon_box()}<a class="text-link coupon-jump" href="#how-to">할인쿠폰 발급 순서 확인 ↓</a></div><section id="how-to"><h2>엔지니어랩 할인쿠폰 발급 방법</h2><p>인강을 결제하기 전에 할인쿠폰을 먼저 발급받으세요. 신규 회원과 기존 회원 모두 제휴 페이지에서 발급 가능 여부를 확인할 수 있습니다.</p><ol class="issue-steps"><li><strong>제휴 페이지 접속</strong><span>아래 할인쿠폰 받기 버튼을 통해 접속하세요.</span></li><li><strong>회원가입 또는 로그인</strong><span>신규 회원은 회원가입, 기존 회원은 이용 중인 계정으로 로그인합니다. 가입 후에는 제휴 페이지로 돌아오세요.</span></li><li><strong>특별 할인쿠폰 발급</strong><span>제휴 페이지의 특별 할인쿠폰 받기 버튼을 선택하고 쿠폰함에서 발급 금액과 만료일을 확인합니다.</span></li><li><strong>대상 강좌 선택 및 결제</strong><span>쿠폰 적용 대상 상품인지 확인한 뒤 결제 화면에서 쿠폰을 선택하고 최종 금액을 확인하세요.</span></li></ol></section><div class="claim-box" id="coupon-claim"><p><strong>강좌를 둘러보기 전에 쿠폰을 먼저 발급받으세요.</strong> 제휴 페이지에서 다른 메뉴로 이동하면 일반 홈페이지로 연결될 수 있습니다.</p><p class="affiliate-note">{DISCLOSURE}</p>{partner()}</div><section><h2>할인쿠폰 사용 조건</h2><div class="tablewrap"><table><thead><tr><th>항목</th><th>이용 조건</th></tr></thead><tbody><tr><th>상시 할인 금액</th><td>6만원 (기본 4만원 + 추가 2만원)</td></tr><tr><th>유효기간</th><td>발급일부터 30일</td></tr><tr><th>적용 방식</th><td>상품당 쿠폰 한 장, 중복 사용 불가</td></tr><tr><th>제외 대상</th><td>교재 및 오프라인 강좌</td></tr></tbody></table></div><p>실제 발급 금액, 만료일, 적용 대상은 쿠폰함 및 결제 화면의 안내를 기준으로 확인하세요.</p><a class="text-link" href="/#eligible">할인 대상 강좌 전체 보기</a></section><section id="coupon-validity"><h2>쿠폰 유효기간 확인</h2><p>발급일부터 30일간 사용할 수 있습니다. 수강기간과 쿠폰 유효기간은 다르므로 구매 일정에 맞춰 발급받고 만료 전에 결제하세요.</p></section><section id="coupon-expired"><h2>할인쿠폰이 적용되지 않는다면</h2><p>로그인 계정, 발급 여부, 만료일, 대상 상품 및 중복 할인 제한을 확인하세요. 만료 후 재발급이나 이미 결제한 상품의 소급 할인은 보장되지 않으므로 엔지니어랩 고객센터에서 계정별 조건을 확인하세요.</p></section><div class="faq-list">{faq('회원가입할 때 시크릿코드를 입력해야 하나요?','회원가입 화면의 시크릿코드 입력란은 없어졌습니다. 제휴 페이지에서 회원가입 또는 로그인 후 특별 할인쿠폰을 발급받으세요.')}{faq('기본 할인과 추가 할인은 따로 적용하나요?','기본 할인과 제휴 추가 할인은 합산된 쿠폰 한 장으로 발급됩니다. 실제 발급 금액은 쿠폰함을 확인하세요.')}</div><div class="center-cta"><a class="btn" href="#coupon-claim">할인쿠폰 발급하기</a></div>"""
 register(COUPON,'엔지니어랩 할인쿠폰','엔지니어랩 할인쿠폰 상시 6만원 할인 혜택과 발급 방법. 제휴 페이지에서 회원가입 또는 로그인한 뒤 쿠폰을 발급받고 할인 대상 강좌, 30일 유효기간 및 결제 조건을 확인하세요.',body,updated=DATE,image='/assets/images/coupon-benefits.webp',image_alt='엔지니어랩 할인쿠폰 6만원 발급 안내')
 body='<p class="intro">제휴 페이지에서 발급한 할인쿠폰을 사용할 수 있는 전기·소방·공기업 대상 상품을 교수와 시험 종목별로 확인하세요. 상품의 종합·필기·실기 구분에 따라 필요한 강좌를 선택할 수 있습니다.</p>'+teacher_cards()+'<h2>할인 대상 상품 20개</h2>'+product_list(GROUPS)+p('결제 전 쿠폰 발급 페이지의 대상상품 보기에서 최신 적용 상품을 확인하세요.')+claim_jump()+cards(('/courses/electrician/','전기기사 인강 선택 안내','필기·실기 및 교수 비교'),('/coupon/how-to-use/','엔지니어랩 할인쿠폰','발급과 결제 적용 조건'))
-register('/courses/','엔지니어랩 할인 대상 강좌','전기·소방·공기업 할인 대상 상품 20개를 교수진과 시험 종목별로 확인하세요. 종합·필기·실기 과정과 패키지를 비교할 수 있습니다.',body,updated=DATE)
+register('/courses/','엔지니어랩 할인 대상 강좌','전기·소방·공기업 할인 대상 상품 20개를 교수진과 시험 종목별로 확인하세요. 종합·필기·실기 과정과 패키지를 비교할 수 있습니다.',body,updated=DATE,image='/assets/images/courses-catalog-thumbnail.webp',image_alt='엔지니어랩 할인 대상 강좌를 소개하는 썸네일 이미지')
 for f in FACULTY:
     related=[g for g in GROUPS if f['name'] in g['teachers']]
     body=f'<div class="faculty-profile"><figure class="faculty-profile-photo"><img src="{e(f["photo"])}" alt="{e(f["name"])} 교수의 참고 이미지를 바탕으로 AI로 재구성한 프로필" width="800" height="800" decoding="async"></figure><div><span class="kicker">{e(f["field"])}</span><h2>{e(f["headline"])}</h2>{faculty_highlights(f)}</div></div><p class="intro">'+e(f['guide'])+'</p><h2>'+e(f['name'])+' 교수 할인 대상 강좌</h2>'+product_list(related)+section('강좌 선택 전에 확인할 사항','맛보기 강의와 실제 제공 강의 목록을 확인하고 학습 단계에 맞는 상품을 선택하세요. 수강기간, 교재, 질문 지원과 연장 조건은 실제 상품 안내를 기준으로 비교할 수 있습니다.')+claim_jump()+cards(('/courses/','전체 할인 대상 상품','다른 교수·종목 강좌'),('/coupon/how-to-use/','엔지니어랩 할인쿠폰','사용 조건 및 유효기간'))
-    register(faculty_url(f),'엔지니어랩 '+f['name']+' 교수',f['name']+' 교수의 '+f['field']+' 담당 분야와 할인 대상 강좌를 확인하세요. '+f['guide'],body,updated=DATE,category=f['field'])
+    thumb,thumb_alt=FACULTY_IMAGES[f['slug']]
+    register(faculty_url(f),'엔지니어랩 '+f['name']+' 교수',f['name']+' 교수의 '+f['field']+' 담당 분야와 할인 대상 강좌를 확인하세요. '+f['guide'],body,updated=DATE,category=f['field'],image=thumb,image_alt=thumb_alt)
 for g in GROUPS:
     items=''.join(f'<li id="product-{i}"><strong>{e(n)}</strong></li>' for i,n in enumerate(g['items'],1))
     related=[f for f in FACULTY if f['name'] in g['teachers']]
     body='<p class="intro">'+e(g['guide'])+'</p><section><h2>할인 적용 대상 상품명</h2><ul class="detail-products">'+items+'</ul></section>'+section('수강신청 전 비교할 항목','제공되는 필기·실기 강좌, 실제 수강 종료일, 교재 별도 구매 비용 및 연장 조건을 확인하세요. 상품명에 종합 또는 필기가 표시되더라도 상세 구성은 상품 안내를 기준으로 확인해야 합니다.','제휴 할인은 대상 상품에 적용되는 6만원 쿠폰입니다. 상품의 현재 판매 여부와 결제 시 적용 가능 여부는 제휴 페이지에서 확인할 수 있습니다.')+(' <h2>담당 교수 안내</h2>'+cards(*[(faculty_url(f),f['name']+' 교수',f['field']) for f in related]) if related else '')+claim_jump()+cards(('/courses/','다른 할인 대상 강좌','전체 상품 목록'),('/coupon/how-to-use/','엔지니어랩 할인쿠폰','발급 및 사용 조건'))
-    register(group_url(g),'엔지니어랩 '+g['title'],g['title']+' 할인 대상 상품과 수강 선택 기준을 안내합니다. '+g['guide'],body,updated=DATE,category=g['field'])
+    extra={}
+    if g['slug'] in COURSE_IMAGES: extra=dict(image=COURSE_IMAGES[g['slug']][0],image_alt=COURSE_IMAGES[g['slug']][1])
+    register(group_url(g),'엔지니어랩 '+g['title'],g['title']+' 할인 대상 상품과 수강 선택 기준을 안내합니다. '+g['guide'],body,updated=DATE,category=g['field'],**extra)
 # Preserve the independently edited course page from its durable JSON source.
 _salary_path=ROOT/'content/salary-package.json'
 if _salary_path.is_file():
@@ -141,7 +161,7 @@ _electrician=json.loads((ROOT/'content/electrician-comparison.json').read_text(e
 assert (ROOT/_electrician['image'].lstrip('/')).is_file()
 register('/courses/electrician/',_electrician['title'],_electrician['description'],_electrician['body'],updated=_electrician['updated'],image=_electrician['image'],image_alt=_electrician['image_alt'],category=_electrician['category'])
 # Blog listing and independently crawlable article HTML.
-register('/blog/','자격증 정보 게시판','전기·소방 자격증, 수강신청, 교육비 절약과 취업 준비에 관한 정보 글을 최신 발행 순서로 확인할 수 있습니다.','<p class="intro">전기·소방 자격증 시험 준비, 강좌 선택과 교육비 절약에 관한 최신 정보를 확인하세요.</p>'+postslist(POSTS),kind='collection',updated=max([DATE]+[x['updated'] for x in POSTS]))
+register('/blog/','자격증 정보 게시판','전기·소방 자격증, 수강신청, 교육비 절약과 취업 준비에 관한 정보 글을 최신 발행 순서로 확인할 수 있습니다.','<p class="intro">전기·소방 자격증 시험 준비, 강좌 선택과 교육비 절약에 관한 최신 정보를 확인하세요.</p>'+postslist(POSTS),kind='collection',updated=max([DATE]+[x['updated'] for x in POSTS]),image='/assets/images/blog-board-thumbnail.webp',image_alt='엔지니어랩 자격증 정보 게시판을 소개하는 썸네일 이미지')
 def post_section(y):
     if not y.get('links') and not y.get('faq'):
         return section(y['heading'],*y['paragraphs'])
