@@ -24,7 +24,7 @@ COURSE_IMAGES={
     'fire-double':('/assets/images/thumb-course-fire-double.webp','소방설비기사 전기와 기계 1+1년 패스를 소개하는 썸네일 이미지'),
     'kim-all-pass':('/assets/images/thumb-course-kim-all-pass.webp','김상훈 전기 4종과 공기업 올패스를 소개하는 썸네일 이미지'),
     'kim-construction':('/assets/images/thumb-course-kim-construction.webp','김상훈 전기공사 산업기사 패스를 소개하는 썸네일 이미지'),
-    'kim-electrician':('/assets/images/thumb-course-kim-electrician.webp','김상훈 전기기사 패스를 소개하는 썸네일 이미지'),
+    'kim-electrician':('/assets/images/engineerlab-kim-electrician-2027.webp','2027 김상훈 전기기사 패스 종합 270일·필기 180일'),
     'kim-industrial':('/assets/images/thumb-course-kim-industrial.webp','김상훈 전기산업기사 패스를 소개하는 썸네일 이미지'),
     'lee-fire-mechanical':('/assets/images/thumb-course-lee-fire-mechanical.webp','이종오 소방설비기사 기계 패스를 소개하는 썸네일 이미지'),
     'public-electric':('/assets/images/thumb-course-public-electric.webp','공기업 전기직 프리패스를 소개하는 썸네일 이미지'),
@@ -90,8 +90,21 @@ def teacher_cards():
         courses=''.join(f'<li><a href="{group_url(g)}">{e(g["title"])} <span aria-hidden="true">↗</span></a></li>' for g in featured)
         panels.append(f'<section class="faculty-panel" id="faculty-panel-{slug}" aria-labelledby="faculty-tab-{slug}"><figure class="faculty-photo"><img src="{e(f["photo"])}" alt="{name} 교수의 참고 이미지를 바탕으로 AI로 재구성한 프로필" width="800" height="800" loading="lazy" decoding="async"></figure><div class="faculty-copy"><div class="faculty-index">{i+1:02d} / 04 <span>{field}</span></div><p class="faculty-headline">{e(f["headline"])}</p><h3>{name} 교수</h3>{faculty_highlights(f)}<p class="faculty-summary">{e(f["summary"])}</p><div class="faculty-courses"><strong>대표 할인 대상 강좌</strong><ul>{courses}</ul></div><a class="btn faculty-link" href="{faculty_url(f)}">{name} 교수 소개 및 전체 강좌 <span aria-hidden="true">↗</span></a></div></section>')
     return '<div class="faculty-showcase" data-faculty><div class="faculty-tabs" role="tablist" aria-label="교수진 선택" hidden>'+''.join(tabs)+'</div><div class="faculty-panels">'+''.join(panels)+'</div></div>'
-def product_list(groups):
-    return '<div class="product-list">'+''.join(f'<section class="product-group"><h3><a href="{group_url(g)}">{e(g["title"])}</a></h3><ul>'+''.join(f'<li><a href="{group_url(g)}#product-{i}">{e(n)}</a></li>' for i,n in enumerate(g['items'],1))+'</ul></section>' for g in groups)+'</div>'
+def product_list(groups, with_images=False):
+    tiles=[]
+    for g in groups:
+        slug=g['slug']
+        image=COURSE_IMAGES.get(slug)
+        if slug=='cho-electrician': image=('/assets/images/engineerlab-cho-electrician-2027.webp','2027 조경필 전기기사 패스')
+        if slug=='salary-package': image=('/assets/images/engineerlab-salary-package-thumbnail.webp','전기 연봉상승 패키지')
+        media=''
+        if with_images and image:
+            media=f'<a href="{group_url(g)}" aria-label="{e(g["title"])}"><img class="course-thumb" src="{e(image[0])}" alt="{e(image[1])}" width="84" height="84" loading="lazy" decoding="async"></a>'
+        heading=f'<h3><a href="{group_url(g)}">{e(g["title"])}</a></h3>'
+        if media: heading='<div class="course-card-top">'+media+heading+'</div>'
+        variants=''.join(f'<li><a href="{group_url(g)}#product-{i}">{e(n)}</a></li>' for i,n in enumerate(g['items'],1))
+        tiles.append(f'<section class="product-group">{heading}<ul>{variants}</ul></section>')
+    return '<div class="product-list">'+''.join(tiles)+'</div>'
 def claim_jump(label='할인쿠폰 발급 방법'):
     return f'<a class="btn" href="{COUPON}">{e(label)}</a>'
 def event_offer():
@@ -114,7 +127,7 @@ def home_catalog():
         cat=group_category(g)
         variants=''.join(f'<li><a href="{group_url(g)}#product-{i}">{e(n)}</a></li>' for i,n in enumerate(g['items'],1))
         extra={'cho-electrician':'종합 730일 · 필기 240일 (2026.12.07 확인 기준)','kim-electrician':'종합 270일 · 필기 180일 (2026.12.07 확인 기준)','salary-package':'전기 자격증 통합 과정 · 1,095일 (2026.12.07 확인 기준)'}.get(slug,'')
-        thumb={'cho-electrician':'engineerlab-cho-electrician-2027.webp','salary-package':'engineerlab-salary-package-thumbnail.webp'}.get(slug)
+        thumb={'kim-electrician':'engineerlab-kim-electrician-2027.webp','cho-electrician':'engineerlab-cho-electrician-2027.webp','salary-package':'engineerlab-salary-package-thumbnail.webp'}.get(slug)
         media=f'<img class="course-thumb" src="/assets/images/{thumb}" alt="{e(g["title"])}" width="1200" height="1200" loading="lazy">' if thumb else ''
         items.append(f'<article class="offer-course" data-course-category="{cat}" id="course-{slug}"><div class="course-card-top">{media}<div><span class="catalog-category">{e(g["field"])} · {e(g["teachers"])}</span><h3><a href="{group_url(g)}">{e(g["title"])}</a></h3></div></div><p>{e(g["guide"])}</p>'+ (f'<p class="course-fact">{e(extra)}</p>' if extra else '')+f'<ul class="course-variants">{variants}</ul><div class="card-actions"><a class="btn secondary-btn" href="{group_url(g)}">강좌 자세히 보기</a><a class="btn" href="{COUPON}">할인받는 방법</a></div></article>')
     return '<div class="course-filters" hidden aria-label="자격증별 강좌 선택">'+''.join(f'<button type="button" data-course-filter="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in CATEGORIES)+'</div><p id="course-count" class="mini" aria-live="polite"></p><div class="offer-catalog">'+''.join(items)+'</div>'
@@ -150,7 +163,7 @@ body=f"""
 <div class="faq-list">{faq('회원가입할 때 시크릿코드를 입력해야 하나요?','회원가입 화면의 시크릿코드 입력란은 없어졌습니다. 제휴 페이지에서 회원가입 또는 로그인 후 특별 할인쿠폰을 발급받으세요.')}{faq('기본 할인과 추가 할인은 따로 적용하나요?','기본 할인과 제휴 추가 할인은 합산된 쿠폰 한 장으로 발급됩니다. 실제 발급 금액은 쿠폰함을 확인하세요.')}{faq('기존 회원도 6만원 할인쿠폰을 받을 수 있나요?','기존 회원도 로그인 후 특별 할인쿠폰 받기 버튼을 선택해 발급 가능 여부를 확인할 수 있습니다. 다만 계정별 쿠폰 상태와 이벤트 혜택은 실제 쿠폰함 안내를 기준으로 확인하세요.')}</div><div class="center-cta"><a class="btn" href="#coupon-claim">할인쿠폰 발급하기</a></div>
 """
 register(COUPON,'엔지니어랩 할인쿠폰','엔지니어랩 할인쿠폰 상시 6만원 할인 혜택과 발급 방법. 제휴 페이지에서 회원가입 또는 로그인한 뒤 쿠폰을 발급받고 할인 대상 강좌, 30일 유효기간 및 결제 조건을 확인하세요.',body,updated=DATE,image='/assets/images/coupon-benefits.webp',image_alt='엔지니어랩 할인쿠폰 6만원 발급 안내')
-body='<p class="intro">제휴 페이지에서 발급한 할인쿠폰을 사용할 수 있는 전기·소방·공기업 대상 상품을 교수와 시험 종목별로 확인하세요. 상품의 종합·필기·실기 구분에 따라 필요한 강좌를 선택할 수 있습니다.</p>'+teacher_cards()+'<h2>할인 대상 상품 20개</h2>'+product_list(GROUPS)+p('결제 전 쿠폰 발급 페이지의 대상상품 보기에서 최신 적용 상품을 확인하세요.')+claim_jump()+cards(('/courses/electrician/','전기기사 인강 선택 안내','필기·실기 및 교수 비교'),('/coupon/how-to-use/','엔지니어랩 할인쿠폰','발급과 결제 적용 조건'))
+body='<p class="intro">제휴 페이지에서 발급한 할인쿠폰을 사용할 수 있는 전기·소방·공기업 대상 상품을 교수와 시험 종목별로 확인하세요. 상품의 종합·필기·실기 구분에 따라 필요한 강좌를 선택할 수 있습니다.</p>'+teacher_cards()+'<h2>할인 대상 상품 20개</h2>'+product_list(GROUPS,with_images=True)+p('결제 전 쿠폰 발급 페이지의 대상상품 보기에서 최신 적용 상품을 확인하세요.')+claim_jump()+cards(('/courses/electrician/','전기기사 인강 선택 안내','필기·실기 및 교수 비교'),('/coupon/how-to-use/','엔지니어랩 할인쿠폰','발급과 결제 적용 조건'))
 register('/courses/','엔지니어랩 할인 대상 강좌','전기·소방·공기업 할인 대상 상품 20개를 교수진과 시험 종목별로 확인하세요. 종합·필기·실기 과정과 패키지를 비교할 수 있습니다.',body,updated=DATE,image='/assets/images/courses-catalog-thumbnail.webp',image_alt='엔지니어랩 할인 대상 강좌를 소개하는 썸네일 이미지')
 for f in FACULTY:
     related=[g for g in GROUPS if f['name'] in g['teachers']]
