@@ -1,6 +1,6 @@
 {
-  "name": "엔지니어랩 전기기사 인강",
-  "short_name": "엔지니어랩 전기기사 인강",
+  "name": "엔지니어랩 전기기사",
+  "short_name": "엔지니어랩 전기기사",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

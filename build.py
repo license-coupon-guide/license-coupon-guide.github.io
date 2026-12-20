@@ -15,7 +15,7 @@ COUPON='/coupon/how-to-use/'
 EVENT=S['event']
 TODAY=dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
 EVENT_ACTIVE=EVENT['start']<=TODAY<=EVENT['end']
-HOME_TITLE=NAME+' - 필기·실기 6만원 할인 혜택'
+HOME_TITLE='엔지니어랩 전기기사 인강 비교 | 김상훈·조경필 필기·실기'
 DISCLOSURE='제휴 광고 · 가입·구매 시 운영자가 경제적 대가를 받을 수 있습니다.'
 CATALOG=json.loads((ROOT/'content/catalog.json').read_text(encoding='utf-8'))
 GROUPS=CATALOG['groups']; FACULTY=CATALOG['faculty']
@@ -43,9 +43,7 @@ def link(url,label,external=False):
 def partner(label=ANCHOR):
     return f'<a class="btn offer-btn" href="{e(PARTNER,quote=True)}" rel="sponsored noopener noreferrer" target="_blank">{e(label)}</a>'
 def sources(items):
-    # Preserve exam authority citations; course shopping is routed through the coupon page.
-    visible=[x for x in items if 'engineerlab.co.kr' not in x['url']]
-    return '<section class="source"><h2>시험 정보 확인</h2><ul>'+''.join('<li>'+link(x['url'],x['label'],True)+'</li>' for x in visible)+'</ul></section>' if visible else ''
+    return ""
 def card(url,title,desc):return f'<a class="card" href="{e(url)}"><strong>{e(title)}</strong><span>{e(desc)}</span></a>'
 def cards(*items):return '<div class="cards">'+''.join(card(*x) for x in items)+'</div>'
 def p(txt):return '<p>'+e(txt)+'</p>'
@@ -121,8 +119,14 @@ def home_catalog():
         items.append(f'<article class="offer-course" data-course-category="{cat}" id="course-{slug}"><div class="course-card-top">{media}<div><span class="catalog-category">{e(g["field"])} · {e(g["teachers"])}</span><h3><a href="{group_url(g)}">{e(g["title"])}</a></h3></div></div><p>{e(g["guide"])}</p>'+ (f'<p class="course-fact">{e(extra)}</p>' if extra else '')+f'<ul class="course-variants">{variants}</ul><div class="card-actions"><a class="btn secondary-btn" href="{group_url(g)}">강좌 자세히 보기</a><a class="btn" href="{COUPON}">할인받는 방법</a></div></article>')
     return '<div class="course-filters" hidden aria-label="자격증별 강좌 선택">'+''.join(f'<button type="button" data-course-filter="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in CATEGORIES)+'</div><p id="course-count" class="mini" aria-live="polite"></p><div class="offer-catalog">'+''.join(items)+'</div>'
 def faq(q,a):return f'<details><summary>{e(q)}</summary><p>{a}</p></details>'
-MAIN_DESC='엔지니어랩 전기기사 인강 6만원 할인 혜택. 김상훈·조경필 전기기사 필기·실기, 전기산업기사, 소방설비기사 등 할인 대상 강좌와 엔지니어랩 할인쿠폰 발급 방법을 확인하세요.'
-home=f"""<section class="conversion-hero"><div class="wrap conversion-grid"><div class="conversion-copy"><h1>{NAME}</h1><p>김상훈·조경필 전기기사 필기·실기 인강부터 전기산업기사, 소방설비기사, 공기업 전기직까지. 할인 대상 강좌를 비교하고 결제 전 할인쿠폰을 발급받으세요.</p><div class="hero-actions"><a class="btn offer-btn" href="{COUPON}">할인쿠폰 발급 방법</a><a class="btn secondary-btn" href="#eligible">할인 대상 강좌 보기</a></div><p class="affiliate-note">{DISCLOSURE}</p></div><div id="coupon-claim">{coupon_box()}</div></div></section>
+MAIN_DESC='엔지니어랩 전기기사 인강을 비교해 보세요. 김상훈·조경필 종합·필기·실기 패스의 수강기간과 강좌 구성을 살펴보고, 6만원 할인쿠폰 발급 방법과 사용 조건을 확인하세요.'
+def electrician_comparison():
+    rows=[('조경필','종합','730일'),('김상훈','종합','270일'),('조경필','필기','240일'),('김상훈','필기','180일'),('조경필','실기','240일'),('김상훈','실기 26+27','240일')]
+    table=''.join(f'<tr><th scope="row">{teacher}</th><td>{kind}</td><td>{days}</td></tr>' for teacher,kind,days in rows)
+    return f'''<section class="wrap home-section home-comparison" id="electrician-compare"><div class="section-head"><div><h2>김상훈·조경필 전기기사 패스 비교</h2><p>필기부터 시작할지, 실기만 준비할지에 따라 필요한 과정을 골라보세요.</p></div></div><div class="tablewrap"><table><thead><tr><th scope="col">교수</th><th scope="col">과정</th><th scope="col">표시 수강기간</th></tr></thead><tbody>{table}</tbody></table></div><p class="section-note">수강기간은 2026년 12월 7일 상품 안내 기준입니다. 연장 조건과 실기 전용 과정의 쿠폰 적용 여부는 결제 전에 확인하세요.</p><div class="hero-actions"><a class="btn secondary-btn" href="/courses/electrician/">필기·실기·종합 상세 비교</a>{claim_jump('할인쿠폰 발급 방법')}</div></section>'''
+
+home=f"""<section class="conversion-hero"><div class="wrap conversion-grid"><div class="conversion-copy"><h1>{NAME}</h1><p>김상훈·조경필 전기기사 인강의 필기·실기·종합 과정을 비교하고, 수강신청 전 할인쿠폰 발급 방법을 확인하세요.</p><div class="hero-actions"><a class="btn offer-btn" href="{COUPON}">할인쿠폰 발급 방법</a><a class="btn secondary-btn" href="#eligible">할인 대상 강좌 보기</a></div><p class="affiliate-note">{DISCLOSURE}</p></div><div id="coupon-claim">{coupon_box()}</div></div></section>
+{electrician_comparison()}
 <section class="wrap quick-section" id="compare"><h2>준비하는 시험에 맞는 인강 찾기</h2><div class="quick-links"><a href="#eligible" data-pick="electrician"><strong>전기기사</strong><span>필기·실기·종합</span></a><a href="#eligible" data-pick="industrial"><strong>전기산업기사</strong><span>필기·종합</span></a><a href="#eligible" data-pick="construction"><strong>전기공사기사</strong><span>공사 분야</span></a><a href="#eligible" data-pick="fire"><strong>소방설비기사</strong><span>전기·기계</span></a><a href="#eligible" data-pick="public"><strong>공기업 전기직</strong><span>전공 대비</span></a><a href="#eligible" data-pick="package"><strong>통합 과정</strong><span>여러 자격증</span></a></div></section>
 <section class="catalog-section" id="eligible"><div class="wrap home-section"><div class="section-head"><div><h2>엔지니어랩 할인 대상 강좌</h2><p>교수별 상품 구성과 학습 범위를 비교해 보세요.</p></div><a class="text-link" href="/courses/">전체 상품명 보기</a></div>{home_catalog()}<p class="section-note">상품의 판매 여부와 쿠폰 적용 조건은 변경될 수 있습니다. 결제 전 발급한 쿠폰의 대상 상품을 확인하세요.</p><div class="center-cta">{claim_jump()}</div></div></section>
 <section class="wrap home-section" id="study-choice"><div class="section-head"><div><h2>전기기사 필기·실기 인강 선택</h2><p>시험 준비 단계에 따라 필요한 학습 범위가 달라집니다.</p></div></div><div class="choice-grid"><article><h3>전기기사 필기</h3><p>처음 준비하거나 필기 합격이 목표라면 기초이론, 과목별 이론, 기출문제 과정과 수강기간을 비교하세요.</p><a class="text-link" href="#course-kim-electrician">김상훈 필기·종합 과정</a><a class="text-link" href="#course-cho-electrician">조경필 필기·종합 과정</a></article><article><h3>전기기사 실기</h3><p>필기 합격 후 실기 준비를 시작한다면 계산문제, 단답형, 기출 해설 및 모의고사 구성과 시험 회차를 확인하세요. 실기 전용 상품의 할인 적용 여부는 별도로 확인해야 합니다.</p><a class="text-link" href="/courses/electrician/">필기·실기·종합 인강 비교</a></article><article><h3>필기와 실기를 함께 준비</h3><p>필기와 실기 시험을 모두 준비할 때는 종합 과정의 강좌 범위와 수강 종료일, 연장 조건, 교재 비용을 비교하세요.</p><a class="text-link" href="/courses/electrician/">김상훈·조경필 과정 비교</a></article></div></section>
@@ -130,7 +134,7 @@ home=f"""<section class="conversion-hero"><div class="wrap conversion-grid"><div
 <section class="wrap home-section" id="conditions"><div class="section-head"><div><h2>인강 결제 전 할인 혜택 확인</h2><p>수강기간, 교재비, 학습 지원 서비스와 쿠폰 적용 여부까지 함께 확인하세요.</p></div></div><div class="conversion-grid checkout-grid"><div>{coupon_box()}</div><div><h3>할인쿠폰부터 발급받으세요</h3><p>제휴 페이지에서 회원가입 또는 로그인 후 특별 할인쿠폰을 발급받고 대상 상품 결제 시 쿠폰을 적용하세요. 쿠폰은 발급일부터 30일 동안 사용 가능하며 상품당 한 장만 적용됩니다. 교재와 오프라인 강좌는 제외됩니다. CBT 모의고사, 학습질문 등의 제공 범위는 강좌별 상세 안내를 확인하세요.</p>{claim_jump('엔지니어랩 할인쿠폰 발급 방법')}</div></div></section>
 <section class="wrap home-section faq-section" id="faq"><div class="faq-heading"><h2>자주 묻는 질문</h2></div><div class="faq-list">{faq('엔지니어랩에서는 어떤 인강을 제공하나요?','전기기사, 전기산업기사, 전기공사(산업)기사, 소방설비기사 전기·기계 분야와 공기업 전기직 과정을 비교할 수 있습니다. <a href="#eligible">할인 대상 강좌 보기</a>')}{faq('필기와 실기 인강을 함께 구매할 수 있나요?','종합 과정은 필기와 실기를 함께 준비할 때 비교할 수 있습니다. 제공되는 강좌와 수강기간은 상품별로 확인하세요.')}{faq('엔지니어랩 할인쿠폰은 어떻게 발급받나요?','제휴 페이지에서 회원가입 또는 로그인 후 특별 할인쿠폰을 먼저 발급받으세요. <a href="'+COUPON+'">발급 방법과 사용 조건</a>을 확인할 수 있습니다.')}{faq('쿠폰을 교재비에도 사용할 수 있나요?','교재와 오프라인 강좌는 할인 대상에서 제외되며, 상품당 쿠폰 한 장만 적용됩니다. 중복 적용은 불가합니다.')}{faq('쿠폰은 언제까지 사용할 수 있나요?','발급일부터 30일이며 쿠폰함에 표시된 만료일을 확인하세요.')}</div></section>
 <section class="journal-section" id="summary"><div class="wrap home-section"><div class="section-head"><div><h2>전기 자격증 시험과 공부 방법</h2></div><a class="text-link" href="/blog/">전체 글 보기</a></div>{postslist(POSTS[:6])}</div></section><div class="mobile-offer"><div><small>상시 할인 혜택</small><strong>6만원</strong><span data-event-end="{EVENT['end'] if EVENT_ACTIVE else ''}" {'hidden' if not EVENT_ACTIVE else ''}> · 이벤트 {EVENT['discount']//10000}만원</span></div><a class="btn offer-btn" href="{COUPON}">쿠폰 발급 방법</a></div>"""
-register('/',NAME,MAIN_DESC,home,kind='home',image='/assets/images/electrician-benefits.webp',image_alt='엔지니어랩 전기기사 인강 상시 6만원 할인 혜택',updated=DATE)
+register('/',NAME,MAIN_DESC,home,kind='home',image='/assets/images/electrician-benefits.webp',image_alt='엔지니어랩 전기기사 인강 상시 6만원 할인 혜택',updated='2026-12-20')
 body=f"""
 <div class="coupon-start">{coupon_box()}<a class="text-link coupon-jump" href="#common-guide">할인쿠폰 받는 방법 확인 ↓</a></div>
 <section class="coupon-guide-intro" id="common-guide"><h2>엔지니어랩 할인쿠폰 받는 방법</h2><p>수강 신청 전에 할인쿠폰부터 발급받으세요. 기존 회원과 신규 회원 모두 전용 할인쿠폰 페이지에서 발급 절차를 시작할 수 있습니다.</p><div class="guide-quick-links"><a href="#guide-common">공통 절차</a><a href="#guide-existing">기존 회원</a><a href="#guide-new">신규 회원</a><a href="#guide-check">쿠폰 확인</a></div></section>
@@ -206,12 +210,11 @@ trust={
 }
 for path,(title,desc,a,b) in trust.items():
     body='<p class="intro">'+e(desc)+'</p>'+p(a)+p(b)
-    if path=='/about/':body+='<p>호스팅 서비스의 정보 처리에 관한 사항은 '+link('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement','GitHub 개인정보 정책',True)+'에서 확인할 수 있습니다.</p>'
-    if path=='/affiliate-disclosure/':body+=sources([{'url':SOURCE,'label':'엔지니어랩 공식 제휴 혜택'}])
     register(path,title,desc,body,updated=DATE)
 
 def render(x):
-    path=x['path']; url=BASE+path; kind=x.get('kind','page'); title=x['title']; desc=x['description']; full=HOME_TITLE if kind=='home' else ('엔지니어랩 할인쿠폰 - 6만원 할인 혜택 및 발급 방법' if path==COUPON else title+' | '+NAME)
+    x=dict(x); x['body']=re.sub(r'<section class="source">.*?</section>', '', x['body'], flags=re.S)
+    path=x['path']; url=BASE+path; kind=x.get('kind','page'); title=x['title']; desc=x['description']; full=HOME_TITLE if kind=='home' else ('엔지니어랩 할인쿠폰 - 6만원 할인 혜택 및 발급 방법' if path==COUPON else title if title.startswith(NAME) else title+' | '+NAME)
     graph=[{'@type':'WebSite','@id':BASE+'/#website','url':BASE+'/','name':NAME,'inLanguage':'ko-KR','publisher':{'@id':BASE+'/#publisher'}},{'@type':'Organization','@id':BASE+'/#publisher','name':NAME,'url':BASE+'/','logo':BASE+'/assets/images/engineerlab-secret-code-logo.svg','description':'전기·소방 자격증 인강 및 할인쿠폰 정보'}]
     page={'@type':'CollectionPage' if kind=='collection' else 'WebPage','@id':url+'#webpage','url':url,'name':title,'description':desc,'isPartOf':{'@id':BASE+'/#website'},'inLanguage':'ko-KR','dateModified':x['updated']}
     if x.get('image'):page['primaryImageOfPage']={'@type':'ImageObject','url':BASE+x['image'],'width':1200,'height':1200}
