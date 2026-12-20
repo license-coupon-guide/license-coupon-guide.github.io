@@ -20,7 +20,7 @@ DISCLOSURE='제휴 광고 · 가입·구매 시 운영자가 경제적 대가를
 CATALOG=json.loads((ROOT/'content/catalog.json').read_text(encoding='utf-8'))
 GROUPS=CATALOG['groups']; FACULTY=CATALOG['faculty']
 COURSE_IMAGES={
-    'cho-industrial':('/assets/images/thumb-course-cho-industrial.webp','조경필 전기산업기사 패스를 소개하는 썸네일 이미지'),
+    'cho-industrial':('/assets/images/engineerlab-cho-industrial-2027.webp','2027 조경필 전기산업기사 패스 종합 365일·필기 240일'),
     'fire-double':('/assets/images/thumb-course-fire-double.webp','소방설비기사 전기와 기계 1+1년 패스를 소개하는 썸네일 이미지'),
     'kim-all-pass':('/assets/images/thumb-course-kim-all-pass.webp','김상훈 전기 4종과 공기업 올패스를 소개하는 썸네일 이미지'),
     'kim-construction':('/assets/images/thumb-course-kim-construction.webp','김상훈 전기공사 산업기사 패스를 소개하는 썸네일 이미지'),
@@ -126,8 +126,8 @@ def home_catalog():
         if not g:continue
         cat=group_category(g)
         variants=''.join(f'<li><a href="{group_url(g)}#product-{i}">{e(n)}</a></li>' for i,n in enumerate(g['items'],1))
-        extra={'kim-industrial':'종합 270일 · 필기 180일 · 실기 240일 (2026.12.20 확인 기준)','cho-electrician':'종합 730일 · 필기 240일 (2026.12.07 확인 기준)','kim-electrician':'종합 270일 · 필기 180일 (2026.12.07 확인 기준)','salary-package':'전기 자격증 통합 과정 · 1,095일 (2026.12.07 확인 기준)'}.get(slug,'')
-        thumb={'kim-industrial':'engineerlab-kim-industrial-2027.webp','kim-electrician':'engineerlab-kim-electrician-2027.webp','cho-electrician':'engineerlab-cho-electrician-2027.webp','salary-package':'engineerlab-salary-package-thumbnail.webp'}.get(slug)
+        extra={'cho-industrial':'종합 365일 · 필기 240일 (2026.12.20 확인 기준)','kim-industrial':'종합 270일 · 필기 180일 · 실기 240일 (2026.12.20 확인 기준)','cho-electrician':'종합 730일 · 필기 240일 (2026.12.07 확인 기준)','kim-electrician':'종합 270일 · 필기 180일 (2026.12.07 확인 기준)','salary-package':'전기 자격증 통합 과정 · 1,095일 (2026.12.07 확인 기준)'}.get(slug,'')
+        thumb={'cho-industrial':'engineerlab-cho-industrial-2027.webp','kim-industrial':'engineerlab-kim-industrial-2027.webp','kim-electrician':'engineerlab-kim-electrician-2027.webp','cho-electrician':'engineerlab-cho-electrician-2027.webp','salary-package':'engineerlab-salary-package-thumbnail.webp'}.get(slug)
         media=f'<img class="course-thumb" src="/assets/images/{thumb}" alt="{e(g["title"])}" width="1200" height="1200" loading="lazy">' if thumb else ''
         items.append(f'<article class="offer-course" data-course-category="{cat}" id="course-{slug}"><div class="course-card-top">{media}<div><span class="catalog-category">{e(g["field"])} · {e(g["teachers"])}</span><h3><a href="{group_url(g)}">{e(g["title"])}</a></h3></div></div><p>{e(g["guide"])}</p>'+ (f'<p class="course-fact">{e(extra)}</p>' if extra else '')+f'<ul class="course-variants">{variants}</ul><div class="card-actions"><a class="btn secondary-btn" href="{group_url(g)}">강좌 자세히 보기</a><a class="btn" href="{COUPON}">할인받는 방법</a></div></article>')
     return '<div class="course-filters" hidden aria-label="자격증별 강좌 선택">'+''.join(f'<button type="button" data-course-filter="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in CATEGORIES)+'</div><p id="course-count" class="mini" aria-live="polite"></p><div class="offer-catalog">'+''.join(items)+'</div>'
@@ -182,6 +182,10 @@ _salary_path=ROOT/'content/salary-package.json'
 if _salary_path.is_file():
     _salary=json.loads(_salary_path.read_text(encoding='utf-8'))
     PAGES['/courses/salary-package/'].update(title=_salary['title'],description=_salary['description'],body=_salary['body'],updated=_salary['updated'],image=_salary['image'],image_alt=_salary['image_alt'])
+# Independently maintained Cho industrial electrician course detail.
+_cho_industrial=json.loads((ROOT/'content/cho-industrial.json').read_text(encoding='utf-8'))
+assert (ROOT/_cho_industrial['image'].lstrip('/')).is_file()
+PAGES['/courses/cho-industrial/'].update(**{k:_cho_industrial[k] for k in ('title','description','body','updated','image','image_alt','category','course_items','instructor')})
 # Independently maintained Kim industrial electrician course detail.
 _industrial=json.loads((ROOT/'content/kim-industrial.json').read_text(encoding='utf-8'))
 assert (ROOT/_industrial['image'].lstrip('/')).is_file()
