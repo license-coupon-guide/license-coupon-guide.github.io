@@ -9,6 +9,7 @@
 ## 상품 및 이벤트 변경
 - `content/catalog.json`: 상품군, 상품명, 담당 교수, 상품 안내 문구를 관리합니다. 판매 및 할인 적용 여부가 확인된 상품을 반영합니다.
 - `content/site.json`: 사이트명, 기본 할인 및 기간 한정 이벤트의 시작일·종료일·할인금액을 관리합니다. 파트너 주소 및 검색 소유확인 값을 유지합니다.
+- `content/kim-electrician.json`: 김상훈 전기기사 종합·필기·실기 과정 상세 안내.
 - `content/cho-electrician.json`, `content/electrician-comparison.json`, `content/salary-package.json`: 별도 상세 강좌 콘텐츠입니다. 가격·수강기간은 실제 판매 안내와 대조하여 갱신합니다.
 - `content/posts/`: 자격증 정보 글을 관리합니다.
 - 수정 후 Python 3에서 `python build.py` 또는 `게시판_갱신.bat`를 실행하면 HTML, 사이트맵, RSS가 재생성됩니다. 상품 변경 시 신규 페이지도 함께 생성되며 기존 URL을 변경하지 않는 것을 권장합니다.
